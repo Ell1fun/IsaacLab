@@ -1,0 +1,8 @@
+usd_path: /workspace/isaaclab/Assets/Robots/salisi/r11_0527.usd
+
+
+device: cpu
+task: pick_place
+task_description: dump usd joints/links for env cfg writing
+prim_path: /World/RobotInspect/Robot
+output_dir: skills/output
