@@ -62,6 +62,28 @@ class ObjectTableSceneCfg(InteractiveSceneCfg):
         ),
     )
 
+    # Custom interactive objects for teleoperation (placed beside the steering wheel).
+    # Both are defined here; comment out whichever one you don't need for a given run.
+    custom_object_a = RigidObjectCfg(
+        prim_path="{ENV_REGEX_NS}/CustomObjectA",
+        init_state=RigidObjectCfg.InitialStateCfg(pos=[-0.10, 0.45, 0.9996], rot=[1, 0, 0, 0]),
+        spawn=UsdFileCfg(
+            usd_path="/root/code/force_assests/object_a.usd",
+            scale=(1.0, 1.0, 1.0),
+            rigid_props=sim_utils.RigidBodyPropertiesCfg(),
+        ),
+    )
+
+    custom_object_b = RigidObjectCfg(
+        prim_path="{ENV_REGEX_NS}/CustomObjectB",
+        init_state=RigidObjectCfg.InitialStateCfg(pos=[0.20, 0.45, 0.9996], rot=[1, 0, 0, 0]),
+        spawn=UsdFileCfg(
+            usd_path="/root/code/force_assests/object_b.usd",
+            scale=(1.0, 1.0, 1.0),
+            rigid_props=sim_utils.RigidBodyPropertiesCfg(),
+        ),
+    )
+
     # Humanoid robot configured for pick-place manipulation tasks
     robot: ArticulationCfg = GR1T2_HIGH_PD_CFG.replace(
         prim_path="/World/envs/env_.*/Robot",
